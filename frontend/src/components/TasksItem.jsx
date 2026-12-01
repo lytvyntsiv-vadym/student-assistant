@@ -8,9 +8,16 @@ const StyledCard = styled.li`
   border-left: 4px solid
     ${(props) => (props.$priority === "high" ? "#e63946" : "#2a9d8f")};
 `;
-function TaskItem({ task }) {
+
+function TaskItem({ task, onToggle }) {
+  const cls = `task-card priority-${task.priority}`;
   return (
-    <li className={`task-card priority-${task.priority}`}>
+    <li className={cls + (task.completed ? " completed" : "")}>
+      <input
+        type="checkbox"
+        checked={task.completed}
+        onChange={() => onToggle(task.id)}
+      />
       <span>{task.title}</span>
       <span> - {task.priority}</span>
     </li>
